@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evona Office Hours Script Generator</title>
+
+<style>
+:root {
+    --bg: #080d0b;
+    --panel: #101914;
+    --panel2: #17231b;
+    --border: #26382c;
+    --green: #39ff88;
+    --text: #e7f2e9;
+    --muted: #91a397;
+    --danger: #ff7777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 18px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    color: var(--green);
+}
+
+.header p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin: 0 0 18px;
+    color: var(--green);
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field label,
+.field-title {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 13px;
+    color: var(--text);
+    background: #080f0b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.day {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0b130e;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.day:has(input:checked) {
+    border-color: var(--green);
+    background: #102719;
+}
+
+.day input {
+    accent-color: var(--green);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+button {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel2);
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    border-color: var(--green);
+}
+
+button.primary {
+    background: var(--green);
+    color: #06110a;
+    border-color: var(--green);
+}
+
+button.primary:hover {
+    background: #7dffae;
+}
+
+button.copy {
+    background: #173d27;
+    border-color: #27683f;
+    color: var(--green);
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.option input {
+    margin-top: 2px;
+    accent-color: var(--green);
+}
+
+.output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.output-header h2 {
+    margin: 0;
+}
+
+#output {
+    min-height: 330px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 2;
+}
+
+.status {
+    min-height: 18px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--green);
+}
+
+.note {
+    border-left: 3px solid var(--green);
+    padding: 12px 14px;
+    background: #102017;
+    border-radius: 0 8px 8px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 22px 12px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .days {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .output-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <h1>EVONA OFFICE HOURS GENERATOR</h1>
+        <p>
+            Generate reusable JavaScript for changing office-hours text
+            across Evona pages without relying on changing repeater IDs.
+        </p>
+    </header>
+
+    <section class="card">
+        <h2>01 — Select Days</h2>
+
+        <div class="field">
+            <span class="field-title">Days to update</span>
+
+            <div class="days" id="days">
+                <label class="day"><input type="checkbox" value="Monday"> Monday</label>
+                <label class="day"><input type="checkbox" value="Tuesday"> Tuesday</label>
+                <label class="day"><input type="checkbox" value="Wednesday"> Wednesday</label>
+                <label class="day"><input type="checkbox" value="Thursday"> Thursday</label>
+                <label class="day"><input type="checkbox" value="Friday"> Friday</label>
+                <label class="day"><input type="checkbox" value="Saturday" checked> Saturday</label>
+                <label class="day"><input type="checkbox" value="Sunday"> Sunday</label>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="selectAll">Select All</button>
+                <button type="button" id="clearAll">Clear All</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>02 — Replacement Settings</h2>
+
+        <div class="field">
+            <label for="replacement">Replacement text</label>
+            <input
+                type="text"
+                id="replacement"
+                value="By Appointment Only"
+                placeholder="Enter replacement text"
+            >
+        </div>
+
+        <div class="field">
+            <label for="mode">Replacement mode</label>
+            <select id="mode">
+                <option value="all">Replace existing hours or Closed text</option>
+                <option value="closed">Replace only Closed text</option>
+            </select>
+        </div>
+
+        <label class="option">
+            <input type="checkbox" id="observer" checked>
+            <span>
+                Enable automatic monitoring. Reapply the replacement if
+                Evona dynamically reloads or rebuilds the office-hours section.
+            </span>
+        </label>
+    </section>
+
+    <section class="card">
+        <h2>03 — Generate Script</h2>
+
+        <p style="color:var(--muted);font-size:13px;line-height:1.6;">
+            Generate a standalone script using your selected settings.
+            The generated code can be installed in your website's custom
+            JavaScript or Tag Manager.
+        </p>
+
+        <button type="button" class="primary" id="generate">
+            Generate JavaScript
+        </button>
+    </section>
+
+    <section class="card">
+        <div class="output-header">
+            <h2>04 — Generated JavaScript</h2>
+            <button type="button" class="copy" id="copy">Copy Code</button>
+        </div>
+
+        <textarea id="output" spellcheck="false" placeholder="Your generated JavaScript will appear here..."></textarea>
+        <div class="status" id="status"></div>
+    </section>
+
+    <div class="note">
+        <strong style="color:var(--green);">Important:</strong>
+        This generator creates a client-side script. It updates the displayed
+        office-hours text when visitors load the website; it does not modify
+        the original saved Evona CMS content.
+    </div>
+
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    $("selectAll").addEventListener("click", () => {
+        document.querySelectorAll("#days input").forEach(input => {
+            input.checked = true;
+        });
+    });
+
+    $("clearAll").addEventListener("click", () => {
+        document.querySelectorAll("#days input").forEach(input => {
+            input.checked = false;
+        });
+    });
+
+    function generateScript() {
+        const days = Array.from(
+            document.querySelectorAll("#days input:checked")
+        ).map(input => input.value);
+
+        const replacement = $("replacement").value.trim();
+        const mode = $("mode").value;
+        const observer = $("observer").checked;
+
+        if (!days.length) {
+            alert("Please select at least one day.");
+            return;
+        }
+
+        if (!replacement) {
+            alert("Please enter replacement text.");
+            return;
+        }
+
+        const config = {
+            days,
+            replacement,
+            mode,
+            observe: observer
+        };
+
+        const configString = JSON.stringify(config, null, 4);
+
+        const script = `/* =========================================
+   EVONA OFFICE HOURS AUTO REPLACER
+   Generated by Evona Office Hours Generator
+========================================= */
+
+(() => {
+    "use strict";
+
+    const CONFIG = ${configString};
+
+    const DAY_NAMES = new Set(
+        CONFIG.days.map(day => day.toLowerCase())
+    );
+
+    function updateOfficeHours() {
+        let updated = 0;
+
+        // Find weekday labels without relying on generated repeater IDs.
+        document.querySelectorAll(
+            "wm-repeater .wmc_text .wmcM_paragraph1 span"
+        ).forEach(label => {
+            const dayName = label.textContent.trim().toLowerCase();
+
+            if (!DAY_NAMES.has(dayName)) return;
+
+            // Find the repeater item containing the weekday label.
+            const dayItem = label.closest(".wmc_repeaterItem");
+
+            if (!dayItem) return;
+
+            // Find the nested office-hours repeater within that day.
+            const nestedRepeater = dayItem.querySelector("wm-repeater");
+
+            if (!nestedRepeater) return;
+
+            // Find either a Closed placeholder or existing hours text.
+            const closedElement = nestedRepeater.querySelector(
+                ".wmc_repeaterEmptyMessage p"
+            );
+
+            const hoursElement = nestedRepeater.querySelector(
+                ".wmc_text .wmcM_paragraph1 span, " +
+                ".wmc_text .wmcM_paragraph1"
+            );
+
+            const target = closedElement || hoursElement;
+
+            if (!target) return;
+
+            const currentText = target.textContent.trim();
+
+            if (CONFIG.mode === "closed" &&
+                currentText.toLowerCase() !== "closed") {
+                return;
+            }
+
+            if (currentText === CONFIG.replacement) return;
+
+            target.textContent = CONFIG.replacement;
+            updated++;
+        });
+
+        if (updated) {
+            console.info(
+                "[Evona Office Hours] Updated " + updated + " item(s)."
+            );
+        }
+    }
+
+    let scheduled = false;
+
+    function scheduleUpdate() {
+        if (scheduled) return;
+
+        scheduled = true;
+
+        requestAnimationFrame(() => {
+            scheduled = false;
+            updateOfficeHours();
+        });
+    }
+
+    function start() {
+        updateOfficeHours();
+
+        if (CONFIG.observe && document.body) {
+            const observer = new MutationObserver(scheduleUpdate);
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+
+            console.info(
+                "[Evona Office Hours] Automatic monitoring enabled."
+            );
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, {
+            once: true
+        });
+    } else {
+        start();
+    }
+})();`;
+
+        $("output").value = script;
+        $("status").textContent =
+            "Script generated successfully for: " + days.join(", ");
+    }
+
+    $("generate").addEventListener("click", generateScript);
+
+    $("copy").addEventListener("click", async () => {
+        const output = $("output");
+
+        if (!output.value.trim()) {
+            $("status").textContent = "Generate the script first.";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(output.value);
+            $("status").textContent = "Code copied to clipboard.";
+        } catch (error) {
+            output.focus();
+            output.select();
+
+            const copied = document.execCommand("copy");
+
+            $("status").textContent = copied
+                ? "Code copied to clipboard."
+                : "Copy failed. Please select and copy the code manually.";
+        }
+    });
+
+    generateScript();
+})();
+</script>
+
+</body>
+</html>
