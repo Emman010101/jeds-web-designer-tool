@@ -1,0 +1,347 @@
+
+(() => {
+    const ID = 'evona-office-hours-generator';
+    document.getElementById(ID)?.remove();
+
+    const host = document.createElement('div');
+    host.id = ID;
+
+    Object.assign(host.style, {
+        position: 'fixed',
+        top: '90px',
+        right: '25px',
+        zIndex: '2147483647'
+    });
+
+    document.body.appendChild(host);
+
+    const shadow = host.attachShadow({ mode: 'open' });
+
+    shadow.innerHTML = `
+    <style>
+        * { box-sizing:border-box; }
+        .panel {
+            width:360px;
+            background:#101914;
+            color:#e8f5ec;
+            border:1px solid #31533e;
+            border-radius:12px;
+            box-shadow:0 8px 35px #0009;
+            font:13px Arial,sans-serif;
+            overflow:hidden;
+        }
+        .header {
+            padding:15px;
+            background:#17271d;
+            color:#39ff88;
+            font-weight:bold;
+            display:flex;
+            justify-content:space-between;
+            cursor:move;
+        }
+        button {
+            cursor:pointer;
+            border-radius:6px;
+            padding:9px;
+            font-weight:bold;
+        }
+        .close {
+            background:none;
+            color:#aaa;
+            border:0;
+            font-size:19px;
+            padding:0;
+        }
+        .content { padding:15px; }
+        .label {
+            display:block;
+            margin-bottom:9px;
+            color:#a9c4b1;
+            font-weight:bold;
+        }
+        .days {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:11px;
+            margin-bottom:12px;
+        }
+        .days label {
+            display:flex;
+            gap:7px;
+            align-items:center;
+        }
+        input[type=checkbox] { accent-color:#39ff88; }
+        textarea, select {
+            width:100%;
+            background:#09110c;
+            color:white;
+            border:1px solid #365442;
+            border-radius:6px;
+            padding:10px;
+            font:13px Arial;
+            margin-bottom:12px;
+        }
+        textarea { resize:vertical; }
+        .small-actions {
+            display:flex;
+            gap:7px;
+            margin-bottom:17px;
+        }
+        .small-actions button {
+            background:transparent;
+            color:#39ff88;
+            border:1px solid #31533e;
+        }
+        .generate {
+            width:100%;
+            background:#39ff88;
+            color:#07130b;
+            border:0;
+        }
+        .copy {
+            background:#244b32;
+            color:#39ff88;
+            border:1px solid #39ff88;
+        }
+        .output {
+            display:none;
+            margin-top:15px;
+        }
+        .output textarea {
+            height:220px;
+            font-family:monospace;
+            font-size:11px;
+        }
+        .status {
+            background:#09110c;
+            padding:10px;
+            border-radius:6px;
+            margin-top:12px;
+            color:#a9c4b1;
+            line-height:1.5;
+        }
+    </style>
+
+    <div class="panel">
+        <div class="header" id="drag">
+            <span>EVONA SCRIPT GENERATOR</span>
+            <button class="close" id="close">×</button>
+        </div>
+
+        <div class="content">
+            <span class="label">1. SELECT DAYS</span>
+
+            <div class="days">
+                ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+                    .map(day => `
+                    <label>
+                        <input type="checkbox" value="${day}"
+                            ${day === 'Saturday' ? 'checked' : ''}>
+                        ${day}
+                    </label>
+                `).join('')}
+            </div>
+
+            <div class="small-actions">
+                <button id="all">Select All</button>
+                <button id="clear">Clear All</button>
+            </div>
+
+            <span class="label">2. REPLACEMENT TEXT</span>
+            <textarea id="replacement" rows="2">By Appointment Only</textarea>
+
+            <span class="label">3. REPLACEMENT MODE</span>
+            <select id="mode">
+                <option value="all">Replace any existing hours or Closed text</option>
+                <option value="closed">Replace only Closed placeholders</option>
+            </select>
+
+            <span class="label">4. DYNAMIC PAGE MONITORING</span>
+            <label style="display:flex;gap:8px;margin-bottom:17px">
+                <input type="checkbox" id="observer" checked>
+                <span>Automatically detect page changes</span>
+            </label>
+
+            <button class="generate" id="generate">
+                GENERATE JAVASCRIPT
+            </button>
+
+            <div class="output" id="output">
+                <span class="label" style="margin-top:15px">
+                    GENERATED WEBSITE SCRIPT
+                </span>
+                <textarea id="code" readonly></textarea>
+                <button class="copy" id="copy" style="width:100%">
+                    COPY GENERATED SCRIPT
+                </button>
+            </div>
+
+            <div class="status" id="status">
+                Select days and replacement text to get started.
+            </div>
+        </div>
+    </div>
+    `;
+
+    const $ = selector => shadow.querySelector(selector);
+
+    $('#close').onclick = () => host.remove();
+
+    $('#all').onclick = () => {
+        shadow.querySelectorAll('.days input')
+            .forEach(input => input.checked = true);
+    };
+
+    $('#clear').onclick = () => {
+        shadow.querySelectorAll('.days input')
+            .forEach(input => input.checked = false);
+    };
+
+    function generateScript(days, text, mode, observe) {
+        return `(() => {
+    const TARGET_DAYS = ${JSON.stringify(days)};
+    const REPLACEMENT_TEXT = ${JSON.stringify(text)};
+    const MODE = ${JSON.stringify(mode)};
+
+    function updateOfficeHours() {
+        let updated = 0;
+
+        const labels = document.querySelectorAll(
+            'wm-repeater .wmc_text span'
+        );
+
+        labels.forEach(label => {
+            const day = label.textContent.trim();
+
+            if (!TARGET_DAYS.includes(day)) return;
+
+            const dayItem = label.closest('.wmc_repeaterItem');
+            if (!dayItem) return;
+
+            const hoursRepeater = dayItem.querySelector('wm-repeater');
+            if (!hoursRepeater) return;
+
+            const target =
+                hoursRepeater.querySelector(
+                    '.wmc_repeaterEmptyMessage p'
+                ) ||
+                hoursRepeater.querySelector(
+                    '.wmc_text .wmcM_paragraph1 span'
+                ) ||
+                hoursRepeater.querySelector(
+                    '.wmc_text .wmcM_paragraph1'
+                );
+
+            if (!target) return;
+
+            const current = target.textContent.trim();
+
+            if (MODE === 'closed' && current !== 'Closed') return;
+
+            if (current !== REPLACEMENT_TEXT) {
+                target.textContent = REPLACEMENT_TEXT;
+                updated++;
+            }
+        });
+
+        if (updated) {
+            console.log('[Evona Hours] Updated:', updated);
+        }
+    }
+
+    updateOfficeHours();
+
+    ${observe ? `
+    let scheduled = false;
+
+    const observer = new MutationObserver(() => {
+        if (scheduled) return;
+
+        scheduled = true;
+
+        requestAnimationFrame(() => {
+            scheduled = false;
+            updateOfficeHours();
+        });
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    ` : ''}
+
+    console.log('[Evona Hours] Script initialized.');
+})();`;
+    }
+
+    $('#generate').onclick = () => {
+        const days = [...shadow.querySelectorAll('.days input:checked')]
+            .map(input => input.value);
+
+        const text = $('#replacement').value.trim();
+        const mode = $('#mode').value;
+        const observe = $('#observer').checked;
+
+        if (!days.length) {
+            $('#status').textContent = 'Select at least one day.';
+            return;
+        }
+
+        if (!text) {
+            $('#status').textContent = 'Enter replacement text.';
+            return;
+        }
+
+        const code = generateScript(days, text, mode, observe);
+
+        $('#code').value = code;
+        $('#output').style.display = 'block';
+        $('#status').textContent =
+            'SUCCESS: Script generated for ' + days.join(', ') + '.';
+    };
+
+    $('#copy').onclick = async () => {
+        const code = $('#code').value;
+
+        try {
+            await navigator.clipboard.writeText(code);
+        } catch (error) {
+            $('#code').focus();
+            $('#code').select();
+            document.execCommand('copy');
+        }
+
+        $('#status').textContent =
+            'Generated script copied. Paste it into your website custom JavaScript.';
+    };
+
+    // Draggable GUI
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    $('#drag').addEventListener('mousedown', e => {
+        if (e.target.closest('button')) return;
+
+        dragging = true;
+
+        const rect = host.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+    });
+
+    document.addEventListener('mousemove', e => {
+        if (!dragging) return;
+
+        host.style.left = (e.clientX - offsetX) + 'px';
+        host.style.top = (e.clientY - offsetY) + 'px';
+        host.style.right = 'auto';
+    });
+
+    document.addEventListener('mouseup', () => {
+        dragging = false;
+    });
+
+    console.log('Evona Script Generator initialized.');
+})();
