@@ -8,214 +8,189 @@
 
 <style>
 :root {
-    --bg: #080d0b;
-    --panel: #101914;
-    --panel2: #17231b;
-    --border: #26382c;
-    --green: #39ff88;
-    --text: #e7f2e9;
-    --muted: #91a397;
-    --danger: #ff7777;
+    --bg:#080d0b;
+    --panel:#101914;
+    --panel2:#17231b;
+    --border:#26382c;
+    --green:#39ff88;
+    --text:#e7f2e9;
+    --muted:#91a397;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    padding: 35px 18px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
+    margin:0;
+    padding:35px 18px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
 }
 
 .container {
-    max-width: 900px;
-    margin: auto;
+    max-width:900px;
+    margin:auto;
 }
 
-.header { margin-bottom: 28px; }
+.header { margin-bottom:28px; }
 
 .header h1 {
-    margin: 0 0 10px;
-    font-size: 27px;
-    color: var(--green);
+    color:var(--green);
+    font-size:27px;
+    margin:0 0 10px;
 }
 
 .header p {
-    color: var(--muted);
-    line-height: 1.6;
-    margin: 0;
+    color:var(--muted);
+    line-height:1.6;
 }
 
 .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 23px;
-    margin-bottom: 20px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:23px;
+    margin-bottom:20px;
 }
 
 .card h2 {
-    font-size: 16px;
-    margin: 0 0 18px;
-    color: var(--green);
+    color:var(--green);
+    font-size:16px;
+    margin:0 0 18px;
 }
 
-.field { margin-bottom: 22px; }
-.field:last-child { margin-bottom: 0; }
+.field { margin-bottom:22px; }
 
-.field label,
-.field-title {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 9px;
+.field label,.field-title {
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:9px;
 }
 
-input[type="text"],
-textarea,
-select {
-    width: 100%;
-    padding: 12px 13px;
-    color: var(--text);
-    background: #080f0b;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-    font: inherit;
+input[type="text"],select,textarea {
+    width:100%;
+    padding:12px;
+    color:var(--text);
+    background:#080f0b;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font:inherit;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: var(--green);
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-    line-height: 1.5;
+input:focus,select:focus,textarea:focus {
+    outline:none;
+    border-color:var(--green);
 }
 
 .days {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:9px;
 }
 
 .day {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #0b130e;
-    cursor: pointer;
-    font-size: 13px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#0b130e;
+    cursor:pointer;
+    font-size:13px;
 }
 
 .day:has(input:checked) {
-    border-color: var(--green);
-    background: #102719;
+    border-color:var(--green);
+    background:#102719;
 }
 
-.day input {
-    accent-color: var(--green);
-    width: 16px;
-    height: 16px;
-}
+.day input { accent-color:var(--green); }
 
 .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
 }
 
 button {
-    padding: 11px 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--panel2);
-    color: var(--text);
-    font-weight: bold;
-    cursor: pointer;
+    padding:11px 16px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--panel2);
+    color:var(--text);
+    font-weight:bold;
+    cursor:pointer;
 }
 
-button:hover { border-color: var(--green); }
+button:hover { border-color:var(--green); }
 
 button.primary {
-    background: var(--green);
-    color: #06110a;
-    border-color: var(--green);
+    background:var(--green);
+    color:#06110a;
 }
 
 button.copy {
-    background: #173d27;
-    border-color: #27683f;
-    color: var(--green);
+    background:#173d27;
+    color:var(--green);
 }
 
 .option {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 12px;
+    display:flex;
+    gap:10px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+    margin-top:12px;
 }
 
-.option input {
-    margin-top: 2px;
-    accent-color: var(--green);
-}
+.option input { accent-color:var(--green); }
 
 .output-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
 }
 
-.output-header h2 { margin: 0; }
+.output-header h2 { margin:0; }
 
 #output {
-    min-height: 400px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    white-space: pre;
-    overflow: auto;
-    tab-size: 2;
+    min-height:400px;
+    font-family:Consolas,monospace;
+    font-size:12px;
+    white-space:pre;
+    overflow:auto;
+    resize:vertical;
 }
 
 .status {
-    min-height: 18px;
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--green);
+    min-height:18px;
+    margin-top:10px;
+    color:var(--green);
+    font-size:12px;
 }
 
 .note {
-    border-left: 3px solid var(--green);
-    padding: 12px 14px;
-    background: #102017;
-    border-radius: 0 8px 8px 0;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
+    border-left:3px solid var(--green);
+    padding:12px 14px;
+    background:#102017;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
 }
 
 @media(max-width:600px) {
-    body { padding: 22px 12px; }
-    .card { padding: 17px; }
-    .days { grid-template-columns: repeat(2,1fr); }
-    .header h1 { font-size: 22px; }
+    body { padding:22px 12px; }
+    .card { padding:17px; }
+    .days { grid-template-columns:repeat(2,1fr); }
+    .header h1 { font-size:22px; }
     .output-header {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items:flex-start;
+        flex-direction:column;
     }
 }
 </style>
@@ -225,95 +200,84 @@ button.copy {
 
 <div class="container">
 
-    <header class="header">
-        <h1>EVONA OFFICE HOURS GENERATOR</h1>
-        <p>
-            Generate reusable JavaScript for changing office-hours text
-            across Evona pages without relying on changing repeater IDs.
-        </p>
-    </header>
+<header class="header">
+    <h1>EVONA OFFICE HOURS GENERATOR</h1>
+    <p>
+        Generate reusable JavaScript for changing office-hours
+        text across all Evona pages without depending on changing IDs.
+    </p>
+</header>
 
-    <section class="card">
-        <h2>01 — Select Days</h2>
+<section class="card">
+    <h2>01 — Select Days</h2>
 
-        <div class="field">
-            <span class="field-title">Days to update</span>
+    <div class="field">
+        <span class="field-title">Days to update</span>
 
-            <div class="days" id="days">
-                <label class="day"><input type="checkbox" value="Monday"> Monday</label>
-                <label class="day"><input type="checkbox" value="Tuesday"> Tuesday</label>
-                <label class="day"><input type="checkbox" value="Wednesday"> Wednesday</label>
-                <label class="day"><input type="checkbox" value="Thursday"> Thursday</label>
-                <label class="day"><input type="checkbox" value="Friday"> Friday</label>
-                <label class="day"><input type="checkbox" value="Saturday" checked> Saturday</label>
-                <label class="day"><input type="checkbox" value="Sunday"> Sunday</label>
-            </div>
-
-            <div class="actions">
-                <button type="button" id="selectAll">Select All</button>
-                <button type="button" id="clearAll">Clear All</button>
-            </div>
-        </div>
-    </section>
-
-    <section class="card">
-        <h2>02 — Replacement Settings</h2>
-
-        <div class="field">
-            <label for="replacement">Replacement text</label>
-            <input
-                type="text"
-                id="replacement"
-                value="By Appointment Only"
-                placeholder="Enter replacement text"
-            >
+        <div class="days" id="days">
+            <label class="day"><input type="checkbox" value="Monday"> Monday</label>
+            <label class="day"><input type="checkbox" value="Tuesday"> Tuesday</label>
+            <label class="day"><input type="checkbox" value="Wednesday"> Wednesday</label>
+            <label class="day"><input type="checkbox" value="Thursday"> Thursday</label>
+            <label class="day"><input type="checkbox" value="Friday"> Friday</label>
+            <label class="day"><input type="checkbox" value="Saturday" checked> Saturday</label>
+            <label class="day"><input type="checkbox" value="Sunday"> Sunday</label>
         </div>
 
-        <div class="field">
-            <label for="mode">Replacement mode</label>
-            <select id="mode">
-                <option value="all">Replace existing hours or Closed text</option>
-                <option value="closed">Replace only Closed text</option>
-            </select>
+        <div class="actions">
+            <button type="button" id="selectAll">Select All</button>
+            <button type="button" id="clearAll">Clear All</button>
         </div>
-
-        <label class="option">
-            <input type="checkbox" id="observer" checked>
-            <span>
-                Enable automatic monitoring when Evona dynamically reloads
-                the office-hours section.
-            </span>
-        </label>
-    </section>
-
-    <section class="card">
-        <h2>03 — Generate Script</h2>
-        <p style="color:var(--muted);font-size:13px;line-height:1.6;">
-            Generate a standalone script for your website's custom JavaScript
-            or Tag Manager.
-        </p>
-        <button type="button" class="primary" id="generate">
-            Generate JavaScript
-        </button>
-    </section>
-
-    <section class="card">
-        <div class="output-header">
-            <h2>04 — Generated JavaScript</h2>
-            <button type="button" class="copy" id="copy">Copy Code</button>
-        </div>
-
-        <textarea id="output" spellcheck="false"
-            placeholder="Generated JavaScript will appear here..."></textarea>
-
-        <div class="status" id="status"></div>
-    </section>
-
-    <div class="note">
-        <strong style="color:var(--green);">Important:</strong>
-        This script changes the displayed office-hours text on the published
-        website. It does not modify the original Evona CMS content.
     </div>
+</section>
+
+<section class="card">
+    <h2>02 — Replacement Settings</h2>
+
+    <div class="field">
+        <label for="replacement">Replacement text</label>
+        <input type="text" id="replacement"
+            value="By Appointment Only">
+    </div>
+
+    <div class="field">
+        <label for="mode">Replacement mode</label>
+        <select id="mode">
+            <option value="all">Replace existing hours or Closed text</option>
+            <option value="closed">Replace only Closed text</option>
+        </select>
+    </div>
+
+    <label class="option">
+        <input type="checkbox" id="observer" checked>
+        <span>Enable automatic monitoring for dynamically loaded content.</span>
+    </label>
+</section>
+
+<section class="card">
+    <h2>03 — Generate Script</h2>
+    <button type="button" class="primary" id="generate">
+        Generate JavaScript
+    </button>
+</section>
+
+<section class="card">
+    <div class="output-header">
+        <h2>04 — Generated JavaScript</h2>
+        <button type="button" class="copy" id="copy">Copy Code</button>
+    </div>
+
+    <textarea id="output" spellcheck="false"
+        placeholder="Generated JavaScript appears here..."></textarea>
+
+    <div class="status" id="status"></div>
+</section>
+
+<div class="note">
+    <strong style="color:var(--green)">Important:</strong>
+    This script changes the displayed website text. It does not
+    modify the original saved Evona CMS content.
+</div>
 
 </div>
 
@@ -324,14 +288,14 @@ button.copy {
     const $ = id => document.getElementById(id);
 
     $("selectAll").addEventListener("click", () => {
-        document.querySelectorAll("#days input").forEach(input => {
-            input.checked = true;
+        document.querySelectorAll("#days input").forEach(el => {
+            el.checked = true;
         });
     });
 
     $("clearAll").addEventListener("click", () => {
-        document.querySelectorAll("#days input").forEach(input => {
-            input.checked = false;
+        document.querySelectorAll("#days input").forEach(el => {
+            el.checked = false;
         });
     });
 
@@ -339,7 +303,7 @@ button.copy {
 
         const days = Array.from(
             document.querySelectorAll("#days input:checked")
-        ).map(input => input.value);
+        ).map(el => el.value);
 
         const replacement = $("replacement").value.trim();
         const mode = $("mode").value;
@@ -355,12 +319,7 @@ button.copy {
             return;
         }
 
-        const config = {
-            days,
-            replacement,
-            mode,
-            observe
-        };
+        const config = { days, replacement, mode, observe };
 
         const script = `/* =========================================
    EVONA OFFICE HOURS AUTO REPLACER
@@ -376,61 +335,40 @@ button.copy {
         return day.toLowerCase();
     });
 
-    var timer = null;
+    var observer = null;
+    var updateTimer = null;
 
     function normalize(text) {
-        return (text || "").replace(/\\\\s+/g, " ").trim().toLowerCase();
+        return (text || "").replace(/\\s+/g, " ").trim().toLowerCase();
     }
 
-    function getDayName(item) {
-        var elements = item.querySelectorAll(
-            ".wmc_text span, .wmc_text p, .wmcM_paragraph1 span, span, p"
+    // Find the actual Evona weekday labels.
+    function findDayLabels() {
+
+        var labels = document.querySelectorAll(
+            ".wmc_repeater .wmc_text .wmcM_paragraph1 span"
         );
 
-        for (var i = 0; i < elements.length; i++) {
-            var element = elements[i];
-
-            // Ignore labels inside nested repeaters.
-            if (element.closest("wm-repeater") !== item.querySelector("wm-repeater")) {
-                continue;
-            }
-
-            var text = normalize(element.textContent);
-
-            if (DAY_NAMES.indexOf(text) !== -1) {
-                return text;
-            }
-        }
-
-        return null;
-    }
-
-    function findDayItems() {
-        var allItems = document.querySelectorAll(
-            "wm-repeater .wmc_repeaterItem"
-        );
-
-        var results = [];
-
-        allItems.forEach(function(item) {
-            var day = getDayName(item);
-
-            if (!day || DAY_NAMES.indexOf(day) === -1) {
-                return;
-            }
-
-            results.push({
-                item: item,
-                day: day
-            });
+        return Array.from(labels).filter(function(label) {
+            return DAY_NAMES.indexOf(normalize(label.textContent)) !== -1;
         });
-
-        return results;
     }
 
-    function findTarget(repeater) {
+    // Find the nested office-hours repeater.
+    function findNestedRepeater(dayItem, outerRepeater) {
 
-        // First priority: Evona's Closed placeholder.
+        var repeaters = Array.from(
+            dayItem.querySelectorAll(".wmc_repeater")
+        );
+
+        return repeaters.find(function(repeater) {
+            return repeater !== outerRepeater;
+        }) || null;
+    }
+
+    // Find the actual text element inside the nested repeater.
+    function findHoursTarget(repeater) {
+
         var closed = repeater.querySelector(
             ".wmc_repeaterEmptyMessage p"
         );
@@ -439,133 +377,158 @@ button.copy {
             return closed;
         }
 
-        // Second priority: known Evona hours elements.
         var selectors = [
             ".wmc_text .wmcM_paragraph1 span",
             ".wmc_text .wmcM_paragraph1",
             ".wmcM_paragraph1 span",
-            ".wmcM_paragraph1",
-            ".wmc_text span",
-            ".wmc_text p"
+            ".wmcM_paragraph1"
         ];
 
         for (var i = 0; i < selectors.length; i++) {
+
             var elements = repeater.querySelectorAll(selectors[i]);
 
             for (var j = 0; j < elements.length; j++) {
+
                 var element = elements[j];
 
-                if (element.closest("wm-repeater") !== repeater) {
+                // Make sure the element belongs to this repeater.
+                if (element.closest(".wmc_repeater") !== repeater) {
                     continue;
                 }
 
-                if (!element.textContent.trim()) {
-                    continue;
+                if (element.textContent.trim()) {
+                    return element;
                 }
-
-                return element;
             }
         }
 
-        return null;
+        return closed || null;
     }
 
     function updateOfficeHours() {
 
-        var updated = 0;
-        var found = 0;
-        var missingRepeater = 0;
-        var missingTarget = 0;
+        var stats = {
+            labelsFound: 0,
+            repeatersFound: 0,
+            updated: 0,
+            missingRepeater: 0,
+            missingTarget: 0,
+            skipped: 0
+        };
 
-        var dayItems = findDayItems();
+        var labels = findDayLabels();
 
-        dayItems.forEach(function(entry) {
+        stats.labelsFound = labels.length;
 
-            var item = entry.item;
-            var day = entry.day;
+        labels.forEach(function(label) {
 
-            var nestedRepeater = item.querySelector("wm-repeater");
+            var dayItem = label.closest(".wmc_repeaterItem");
 
-            if (!nestedRepeater) {
-                missingRepeater++;
+            if (!dayItem) {
+                stats.missingRepeater++;
                 return;
             }
 
-            found++;
+            // Find the repeater containing this weekday.
+            var outerRepeater = dayItem.closest(".wmc_repeater");
 
-            var target = findTarget(nestedRepeater);
+            if (!outerRepeater) {
+                stats.missingRepeater++;
+                return;
+            }
+
+            var nestedRepeater = findNestedRepeater(
+                dayItem,
+                outerRepeater
+            );
+
+            if (!nestedRepeater) {
+                stats.missingRepeater++;
+                return;
+            }
+
+            stats.repeatersFound++;
+
+            var target = findHoursTarget(nestedRepeater);
 
             if (!target) {
-                missingTarget++;
-
+                stats.missingTarget++;
                 console.warn(
-                    "[Evona Office Hours] No hours element found for:",
-                    day
+                    "[Evona Office Hours] Hours target missing:",
+                    label.textContent.trim()
                 );
-
                 return;
             }
 
             var currentText = target.textContent.trim();
 
-            if (CONFIG.mode === "closed" &&
-                normalize(currentText) !== "closed") {
+            if (
+                CONFIG.mode === "closed" &&
+                normalize(currentText) !== "closed"
+            ) {
+                stats.skipped++;
                 return;
             }
 
             if (currentText === CONFIG.replacement) {
+                stats.skipped++;
                 return;
             }
 
             target.textContent = CONFIG.replacement;
-            updated++;
+
+            stats.updated++;
 
             console.info(
                 "[Evona Office Hours] Updated:",
-                day,
+                label.textContent.trim(),
                 "=>",
                 CONFIG.replacement
             );
         });
 
-        console.info("[Evona Office Hours] Scan results:", {
-            matchedDays: dayItems.length,
-            nestedRepeatersFound: found,
-            updated: updated,
-            missingRepeater: missingRepeater,
-            missingTarget: missingTarget
-        });
+        console.info(
+            "[Evona Office Hours] Scan results:",
+            stats
+        );
 
-        if (dayItems.length === 0) {
+        if (stats.labelsFound === 0) {
             console.warn(
-                "[Evona Office Hours] No selected weekday labels found. Check the Evona HTML structure."
+                "[Evona Office Hours] No weekday labels detected. Verify the published HTML and whether the office-hours section has loaded."
             );
         }
 
-        return updated;
+        return stats;
     }
 
     function scheduleUpdate() {
 
-        if (timer !== null) {
-            clearTimeout(timer);
+        if (updateTimer !== null) {
+            clearTimeout(updateTimer);
         }
 
-        timer = setTimeout(function() {
-            timer = null;
+        updateTimer = setTimeout(function() {
+            updateTimer = null;
             updateOfficeHours();
-        }, 150);
+        }, 200);
     }
 
     function start() {
 
-        console.info("[Evona Office Hours] Script started.");
+        console.info(
+            "[Evona Office Hours] Script started."
+        );
 
         updateOfficeHours();
 
         if (CONFIG.observe && document.body) {
 
-            var observer = new MutationObserver(function() {
+            if (observer) {
+                observer.disconnect();
+            }
+
+            observer = new MutationObserver(function() {
                 scheduleUpdate();
             });
 
@@ -581,24 +544,16 @@ button.copy {
         }
     }
 
-    function initialize() {
-
-        if (!document.body) {
-            setTimeout(initialize, 100);
-            return;
-        }
-
-        start();
-    }
-
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
-            initialize,
+            start,
             { once: true }
         );
+
     } else {
-        initialize();
+        start();
     }
 
 })();
@@ -607,7 +562,7 @@ button.copy {
         $("output").value = script;
 
         $("status").textContent =
-            "Script generated successfully for: " + days.join(", ");
+            "Generated successfully for: " + days.join(", ");
     }
 
     $("generate").addEventListener("click", generateScript);
@@ -622,7 +577,9 @@ button.copy {
         }
 
         try {
+
             await navigator.clipboard.writeText(output.value);
+
             $("status").textContent = "Code copied successfully.";
 
         } catch (error) {
@@ -630,9 +587,9 @@ button.copy {
             output.focus();
             output.select();
 
-            const copied = document.execCommand("copy");
+            const success = document.execCommand("copy");
 
-            $("status").textContent = copied
+            $("status").textContent = success
                 ? "Code copied successfully."
                 : "Copy failed. Please copy manually.";
         }
