@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evona Picker + Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#10151c;color:#edf5f0;font:14px Arial}
+main{max-width:520px;margin:auto}
+.panel{background:#19232e;border:1px solid #344454;border-radius:9px;padding:17px;margin-bottom:14px}
+h2{color:#39ff88;font-size:18px;margin:0 0 12px}
+label{display:block;margin-top:12px;color:#aab8c5}
+input,textarea,button{width:100%;padding:11px;margin-top:7px;border-radius:6px;font:inherit}
+input,textarea{background:#101820;color:#39ff88;border:1px solid #344454}
+textarea{resize:vertical;font:12px Consolas,monospace}
+button{background:#39ff88;color:#08140d;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#293846;color:white;border:1px solid #405363}
+small{color:#9aabb9;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+
+<div class="panel">
+<h2>EVONA ELEMENT PICKER</h2>
+<small>Drag this bookmark to your bookmarks bar. Open Evona and click it to activate the picker.</small>
+<a id="bookmarklet" href="#" style="display:block;text-align:center;padding:13px;margin-top:13px;background:#39ff88;color:#08140d;text-decoration:none;border-radius:6px;font-weight:bold">EVONA INSPECT ELEMENT</a>
+
+<label>CSS Selector</label>
+<textarea id="selector" rows="2" placeholder="Paste selected selector here"></textarea>
+
+<button class="secondary" id="paste">PASTE SELECTOR</button>
+</div>
+
+<div class="panel">
+<h2>CODE GENERATOR</h2>
+
+<label>Weekday</label>
+<input id="day" value="Saturday">
+
+<label>Replacement Text</label>
+<input id="replacement" value="By Appointment Only">
+
+<button id="generate">GENERATE CODE</button>
+
+<label>Generated Script</label>
+<textarea id="output" rows="15" placeholder="Generated code appears here"></textarea>
+
+<button class="secondary" id="copy">COPY CODE</button>
+</div>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* Picker bookmarklet */
+const picker = `javascript:(()=> {
+if(window.__evonaInspector){alert("Picker already active.");return;}
+window.__evonaInspector=true;
+
+const style=document.createElement("style");
+style.textContent=".__evona_hover{outline:2px solid #39ff88!important;outline-offset:2px!important;cursor:crosshair!important}";
+document.head.appendChild(style);
+
+const panel=document.createElement("div");
+panel.id="__evona_inspector_panel";
+panel.style.cssText="position:fixed;right:15px;bottom:15px;width:330px;max-height:80vh;overflow:auto;background:#10151c;color:#eee;border:2px solid #39ff88;border-radius:9px;padding:13px;z-index:2147483647;font:13px Arial;box-shadow:0 8px 35px #000";
+panel.innerHTML='<div style="color:#39ff88;font-weight:bold">EVONA INSPECTOR <button id="__evona_close" style="float:right">×</button></div><div id="__evona_info" style="margin-top:10px">Hover over an element.</div><textarea id="__evona_selector" style="width:100%;height:55px;margin-top:10px;background:#18232e;color:#39ff88"></textarea><button id="__evona_copy" style="width:100%;padding:9px;margin-top:7px;background:#39ff88;border:0;font-weight:bold">COPY SELECTOR</button><button id="__evona_html" style="width:100%;padding:9px;margin-top:6px">COPY ELEMENT HTML</button><button id="__evona_cancel" style="width:100%;padding:9px;margin-top:6px">STOP PICKER</button>';
+document.body.appendChild(panel);
+
+let current=null,selected=null;
+const info=panel.querySelector("#__evona_info");
+const output=panel.querySelector("#__evona_selector");
+
+function getSelector(el){
+if(el.id){
+const id="#"+CSS.escape(el.id);
+if(document.querySelectorAll(id).length===1)return id;
+}
+let parts=[],node=el;
+while(node&&node.nodeType===1&&parts.length<8){
+let p=node.tagName.toLowerCase();
+if(node.id){p+="#"+CSS.escape(node.id);parts.unshift(p);break;}
+const cls=[...node.classList].slice(0,2);
+if(cls.length)p+="."+cls.map(CSS.escape).join(".");
+const parent=node.parentElement;
+if(parent){
+const siblings=[...parent.children].filter(x=>x.tagName===node.tagName);
+if(siblings.length>1)p+=":nth-of-type("+(siblings.indexOf(node)+1)+")";
+}
+parts.unshift(p);
+const candidate=parts.join(" > ");
+try{if(document.querySelectorAll(candidate).length===1)return candidate;}catch(e){}
+node=parent;
+}
+return parts.join(" > ");
+}
+
+function onMove(e){
+const el=e.target;
+if(panel.contains(el))return;
+if(current&&current!==selected)current.classList.remove("__evona_hover");
+current=el;
+if(current!==selected)current.classList.add("__evona_hover");
+const selector=getSelector(el);
+info.textContent="TAG: "+el.tagName.toLowerCase()+" | ID: "+(el.id||"none")+" | CLASS: "+(typeof el.className==="string"?el.className:"");
+output.value=selector;
+}
+
+function onClick(e){
+if(panel.contains(e.target))return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+selected=e.target;
+output.value=getSelector(selected);
+info.textContent="SELECTED: "+selected.tagName.toLowerCase()+" | "+(selected.className||"");
+panel.querySelector("#__evona_selector").value=output.value;
+stop();
+}
+
+function stop(){
+document.removeEventListener("mousemove",onMove,true);
+document.removeEventListener("click",onClick,true);
+if(current)current.classList.remove("__evona_hover");
+}
+
+function remove(){
+stop();
+style.remove();
+panel.remove();
+delete window.__evonaInspector;
+}
+
+panel.querySelector("#__evona_copy").onclick=()=>{
+output.value=selected?getSelector(selected):output.value;
+output.select();
+navigator.clipboard.writeText(output.value).then(()=>info.textContent="Selector copied.");
+};
+
+panel.querySelector("#__evona_html").onclick=()=>{
+if(!selected)return;
+navigator.clipboard.writeText(selected.outerHTML).then(()=>info.textContent="Element HTML copied.");
+};
+
+panel.querySelector("#__evona_cancel").onclick=()=>{
+stop();info.textContent="Picker stopped.";
+};
+
+panel.querySelector("#__evona_close").onclick=remove;
+
+document.addEventListener("mousemove",onMove,true);
+document.addEventListener("click",onClick,true);
+alert("Picker active. Hover and click an Evona element.");
+})()`;
+
+$("bookmarklet").href = picker;
+
+/* Generator */
+$("generate").onclick=()=>{
+const selector=$("selector").value.trim();
+const day=$("day").value.trim();
+const replacement=$("replacement").value.trim();
+
+if(!selector||!day||!replacement){
+alert("Enter the selector, weekday and replacement text.");
+return;
+}
+
+$("output").value=`(function(){
+"use strict";
+
+const TARGET_SELECTOR=${JSON.stringify(selector)};
+const TARGET_DAY=${JSON.stringify(day)};
+const REPLACEMENT_TEXT=${JSON.stringify(replacement)};
+
+function updateAppointment(){
+  const elements=document.querySelectorAll(TARGET_SELECTOR);
+  let updated=0;
+
+  elements.forEach(element=>{
+    const text=(element.textContent||"").trim();
+
+    if(text.toLowerCase().startsWith(TARGET_DAY.toLowerCase())){
+      if(text!==REPLACEMENT_TEXT){
+        element.textContent=REPLACEMENT_TEXT;
+        updated++;
+      }
+    }
+  });
+
+  console.log("[Evona] Found:",elements.length,"Updated:",updated);
+}
+
+updateAppointment();
+
+const observer=new MutationObserver(updateAppointment);
+observer.observe(document.body,{
+  childList:true,
+  subtree:true,
+  characterData:true
+});
+
+console.log("[Evona] Appointment script active.");
+})();`;
+};
+
+$("copy").onclick=async()=>{
+if(!$("output").value)return;
+try{
+await navigator.clipboard.writeText($("output").value);
+$("copy").textContent="COPIED!";
+}catch{
+$("output").select();
+document.execCommand("copy");
+}
+};
+
+$("paste").onclick=async()=>{
+try{
+$("selector").value=await navigator.clipboard.readText();
+}catch{
+alert("Paste the selector manually using Ctrl+V.");
+}
+};
+</script>
+</body>
+</html>
